@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -11,16 +11,157 @@ import {
   Star,
   CheckCircle2,
   Instagram,
-  Phone
+  Phone,
+  ExternalLink,
+  Play,
+  Volume2,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
-import { CATEGORIES, PRODUCTS, TESTIMONIALS, BUSINESS_INFO } from '../data/products';
+import { CATEGORIES, PRODUCTS, TESTIMONIALS, BUSINESS_INFO, INSTAGRAM_REELS } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import { getCustomerWhatsAppUrl, PRIMARY_PHONE } from '../utils/whatsapp';
+
+function ReelCard({ reel, isUnmuted, onToggleSound }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isUnmuted;
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  }, [isUnmuted]);
+
+  return (
+    <div className="flex-shrink-0 w-[260px] sm:w-[280px] md:w-[295px] snap-center rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl border-[2.5px] border-amber-400 bg-stone-950 transition-all duration-300 relative aspect-[9/16] group select-none">
+      {/* Autoplay Video Loop */}
+      <video
+        ref={videoRef}
+        src={reel.videoUrl}
+        poster={reel.thumbnail}
+        autoPlay
+        loop
+        muted={!isUnmuted}
+        playsInline
+        preload="metadata"
+        className="w-full h-full object-cover select-none pointer-events-none"
+      />
+
+      {/* Top Vignette */}
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/70 via-black/25 to-transparent pointer-events-none" />
+
+      {/* Top Right Icons (External Reel Link & Instagram Profile) */}
+      <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 z-10">
+        <a
+          href={reel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open Reel on Instagram"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/25 flex items-center justify-center text-white/90 hover:text-white hover:bg-black/70 transition-all active:scale-95 shadow-sm"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+        <a
+          href={BUSINESS_INFO.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Radha Rani's Instagram Profile"
+          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/25 flex items-center justify-center text-white/90 hover:text-white hover:bg-black/70 transition-all active:scale-95 shadow-sm"
+        >
+          <Instagram className="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      {/* Center Golden Play / Audio Toggle Button */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <button
+          type="button"
+          onClick={onToggleSound}
+          title={isUnmuted ? "Mute Reel Audio" : "Unmute Reel Audio"}
+          className="pointer-events-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-400/40 backdrop-blur-xs flex items-center justify-center shadow-lg transition-transform duration-200 hover:scale-108 active:scale-95 cursor-pointer ring-4 ring-amber-300/30"
+        >
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-amber-600 via-amber-500 to-amber-400 shadow-md flex items-center justify-center">
+            {isUnmuted ? (
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-maroon-950" />
+            ) : (
+              <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-maroon-950 text-maroon-950 ml-0.5" />
+            )}
+          </div>
+        </button>
+      </div>
+
+      {/* Bottom Gradient Overlay */}
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/95 via-black/60 to-transparent pointer-events-none" />
+
+      {/* Bottom Text Details */}
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 z-10 text-left pointer-events-auto">
+        <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[10px] sm:text-xs tracking-wider uppercase mb-1 drop-shadow-sm">
+          <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-amber-400" />
+          <span>NOW PLAYING</span>
+        </div>
+        <h3 className="font-serif font-bold text-white text-base sm:text-lg leading-snug drop-shadow-md">
+          {reel.title}
+        </h3>
+        <p className="text-stone-200 text-xs sm:text-[13px] leading-relaxed mt-1 line-clamp-2 drop-shadow-sm font-normal">
+          {reel.desc}
+        </p>
+      </div>
+
+      {/* Bottom Right Decorative Kolam / Floral Watermark Accent */}
+      <div className="absolute bottom-3 right-3 text-amber-300/25 pointer-events-none select-none z-10">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const navigate = useNavigate();
   const [selectedHomeCategory, setSelectedHomeCategory] = useState('all');
+  const [unmutedReelId, setUnmutedReelId] = useState(null);
+  const reelsScrollRef = useRef(null);
+  const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
+
+  // Seamless continuous auto-scrolling ticker
+  useEffect(() => {
+    const container = reelsScrollRef.current;
+    if (!container) return;
+
+    let animationFrameId;
+
+    const scrollLoop = () => {
+      if (!isAutoScrollPaused && container) {
+        container.scrollLeft += 0.8;
+
+        // Loop seamlessly back when one set of the reels has passed
+        const oneSetWidth = container.scrollWidth / 4;
+        if (container.scrollLeft >= oneSetWidth) {
+          container.scrollLeft -= oneSetWidth;
+        }
+      }
+      animationFrameId = requestAnimationFrame(scrollLoop);
+    };
+
+    animationFrameId = requestAnimationFrame(scrollLoop);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isAutoScrollPaused]);
+
+  const handleManualScroll = (direction) => {
+    if (reelsScrollRef.current) {
+      const offset = direction === 'left' ? -310 : 310;
+      reelsScrollRef.current.scrollBy({ left: offset, behavior: 'smooth' });
+    }
+  };
+
+  const toggleSound = (reelId, e) => {
+    e.stopPropagation();
+    setUnmutedReelId(prev => prev === reelId ? null : reelId);
+  };
 
   // Filter 8 featured specialties
   const featuredProducts = PRODUCTS.filter((item) => {
@@ -418,137 +559,75 @@ export default function Home() {
       </section>
 
       {/* ========================================================
-          6. "FRESH FROM OUR KITCHEN" (Instagram Reels-Style Cards)
-          2-column on mobile, 4-column on tablet and desktop
+          6. "FRESH FROM OUR KITCHEN" (Instagram Reels with Autoplay & Auto-Scroll)
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="text-center space-y-1 mb-6 sm:mb-8 md:mb-10">
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gold-600">
-            Instagram Glimpses
-          </span>
-          <h2 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-maroon-800">
-            Fresh From Our Kitchen
-          </h2>
-          <p className="text-stone-600 text-xs sm:text-sm max-w-xl mx-auto">
-            Watch our daily batches of soft wholesale rotis, festive Telugu sweets, temple-style prasadams &amp; pure veg catering setups.
-          </p>
+        {/* Header with Title and View Profile Button at the Top */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div className="space-y-1 text-center md:text-left">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gold-600 block">
+              Instagram Glimpses
+            </span>
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl text-maroon-800">
+              Fresh From Our Kitchen
+            </h2>
+            <p className="text-stone-600 text-xs sm:text-sm max-w-xl">
+              Watch our daily batches of soft wholesale rotis, festive Telugu sweets, temple-style prasadams &amp; pure veg catering setups.
+            </p>
+          </div>
+
+          {/* Top Actions: View Profile Button + Left/Right Scroll Controls */}
+          <div className="flex items-center justify-center md:justify-end gap-3 flex-shrink-0">
+            <a
+              href={BUSINESS_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-700 text-maroon-950 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 border border-amber-300"
+            >
+              <Instagram className="w-4 h-4 text-maroon-950" />
+              <span>View Profile</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </a>
+
+            {/* Left / Right Nav Controls */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleManualScroll('left')}
+                title="Scroll Left"
+                className="w-9 h-9 rounded-full bg-white border border-amber-200 text-maroon-800 hover:bg-amber-50 hover:border-amber-300 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleManualScroll('right')}
+                title="Scroll Right"
+                className="w-9 h-9 rounded-full bg-white border border-amber-200 text-maroon-800 hover:bg-amber-50 hover:border-amber-300 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
-          
-          {/* Reel Card 1 */}
-          <div className="group relative aspect-[9/14] sm:aspect-[9/15] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-amber-200/60 bg-stone-900 cursor-pointer transition-[transform,box-shadow] duration-350 ease-out hover:-translate-y-1.5 transform-gpu">
-            <img 
-              src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" 
-              alt="Soft Wholesale Rotis Reel" 
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out opacity-80 transform-gpu will-change-transform"
-              loading="lazy"
+        {/* Continuous Smooth Auto-Scrolling Reels Carousel */}
+        <div
+          ref={reelsScrollRef}
+          onMouseEnter={() => setIsAutoScrollPaused(true)}
+          onMouseLeave={() => setIsAutoScrollPaused(false)}
+          onTouchStart={() => setIsAutoScrollPaused(true)}
+          onTouchEnd={() => setIsAutoScrollPaused(false)}
+          className="flex overflow-x-auto gap-3.5 sm:gap-4 md:gap-5 pb-4 pt-1 px-1 hide-scrollbar scroll-smooth"
+        >
+          {[...INSTAGRAM_REELS, ...INSTAGRAM_REELS, ...INSTAGRAM_REELS, ...INSTAGRAM_REELS].map((reel, index) => (
+            <ReelCard
+              key={`${reel.id}-${index}`}
+              reel={reel}
+              isUnmuted={unmutedReelId === `${reel.id}-${index}`}
+              onToggleSound={(e) => toggleSound(`${reel.id}-${index}`, e)}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 text-white/90">
-              <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-3 sm:right-3 text-white">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gold-400 uppercase tracking-wider block">
-                Daily Batch
-              </span>
-              <h4 className="font-serif font-bold text-xs sm:text-sm leading-tight mt-0.5">
-                Soft Wholesale Rotis
-              </h4>
-              <p className="text-[9px] sm:text-[10px] text-stone-300 mt-0.5 line-clamp-1 sm:line-clamp-2">
-                Puffed phulkas &amp; chapatis for hostels &amp; hotels.
-              </p>
-            </div>
-          </div>
-
-          {/* Reel Card 2 */}
-          <div className="group relative aspect-[9/14] sm:aspect-[9/15] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-amber-200/60 bg-stone-900 cursor-pointer transition-[transform,box-shadow] duration-350 ease-out hover:-translate-y-1.5 transform-gpu">
-            <img 
-              src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=600&q=80" 
-              alt="Traditional Sweets Reel" 
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out opacity-80 transform-gpu will-change-transform"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 text-white/90">
-              <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-3 sm:right-3 text-white">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gold-400 uppercase tracking-wider block">
-                Pure Ghee
-              </span>
-              <h4 className="font-serif font-bold text-xs sm:text-sm leading-tight mt-0.5">
-                Traditional Sweets
-              </h4>
-              <p className="text-[9px] sm:text-[10px] text-stone-300 mt-0.5 line-clamp-1 sm:line-clamp-2">
-                Hand-rolled Sunnundalu, Ariselu &amp; Laddus.
-              </p>
-            </div>
-          </div>
-
-          {/* Reel Card 3 */}
-          <div className="group relative aspect-[9/14] sm:aspect-[9/15] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-amber-200/60 bg-stone-900 cursor-pointer transition-[transform,box-shadow] duration-350 ease-out hover:-translate-y-1.5 transform-gpu">
-            <img 
-              src="/prasadams.png" 
-              alt="Festive Prasadams Reel" 
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out opacity-80 transform-gpu will-change-transform"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 text-white/90">
-              <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-3 sm:right-3 text-white">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gold-400 uppercase tracking-wider block">
-                Temple Style
-              </span>
-              <h4 className="font-serif font-bold text-xs sm:text-sm leading-tight mt-0.5">
-                Festive Prasadams
-              </h4>
-              <p className="text-[9px] sm:text-[10px] text-stone-300 mt-0.5 line-clamp-1 sm:line-clamp-2">
-                Pulihora, Chakkera Pongali &amp; Daddojanam.
-              </p>
-            </div>
-          </div>
-
-          {/* Reel Card 4 */}
-          <div className="group relative aspect-[9/14] sm:aspect-[9/15] rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-amber-200/60 bg-stone-900 cursor-pointer transition-[transform,box-shadow] duration-350 ease-out hover:-translate-y-1.5 transform-gpu">
-            <img 
-              src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" 
-              alt="Catering Setups Reel" 
-              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out opacity-80 transform-gpu will-change-transform"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 text-white/90">
-              <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-3 sm:right-3 text-white">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gold-400 uppercase tracking-wider block">
-                All Sizes
-              </span>
-              <h4 className="font-serif font-bold text-xs sm:text-sm leading-tight mt-0.5">
-                Catering Setups
-              </h4>
-              <p className="text-[9px] sm:text-[10px] text-stone-300 mt-0.5 line-clamp-1 sm:line-clamp-2">
-                Weddings, housewarmings &amp; family functions.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Instagram Follow CTA */}
-        <div className="text-center mt-5 sm:mt-7">
-          <a
-            href={BUSINESS_INFO.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-maroon-700 hover:bg-maroon-800 text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-md transition-all active:scale-95"
-          >
-            <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gold-400" />
-            <span>Follow {BUSINESS_INFO.instagram}</span>
-          </a>
+          ))}
         </div>
       </section>
 

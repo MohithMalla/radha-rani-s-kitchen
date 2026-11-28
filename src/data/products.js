@@ -1159,6 +1159,49 @@ export const BUSINESS_INFO = {
   googleMapsUrl: "https://maps.google.com/?q=Arepally+Warangal+Telangana"
 };
 
+export const INSTAGRAM_REELS = [
+  {
+    id: "C9HtEu-SlqM",
+    url: "https://www.instagram.com/reel/C9HtEu-SlqM/?cnvx=YnlqMHhrdDRvMmw3",
+    tag: "Daily Batch",
+    title: "Soft Wholesale Rotis",
+    desc: "Fresh whole wheat phulkas & soft chapatis prepared daily for hostels, messes & hotels.",
+    thumbnail: "https://www.southindianfoods.in/gallery/phulka-step-by-step-photos/whole-wheat-phulka.jpg",
+    videoUrl: "/reels/reel-1.mp4",
+    category: "Wholesale Rotis"
+  },
+  {
+    id: "C9FFTjlyEK8",
+    url: "https://www.instagram.com/reel/C9FFTjlyEK8/?hvrq=MXRnY2pnMTVpM3g3Zw==",
+    tag: "Pure Ghee",
+    title: "Traditional Sweets",
+    desc: "Hand-rolled pure desi cow ghee Sunnundalu, Ariselu & festive Telangana laddus.",
+    thumbnail: "https://3.bp.blogspot.com/-uNgFhwUs7p4/TrvZtUHkbBI/AAAAAAAADAM/yRg_FSMbrw8/s1600/sunnundalu.JPG",
+    videoUrl: "/reels/reel-2.mp4",
+    category: "Traditional Sweets"
+  },
+  {
+    id: "C7Jx_SgS1of",
+    url: "https://www.instagram.com/reel/C7Jx_SgS1of/?fqnt=MWhjems3bnRsZ2Z3Yg==",
+    tag: "Temple Style",
+    title: "Festive Prasadams",
+    desc: "Temple-style Chintapandu Pulihora, Sacred Chakkera Pongali & Daddojanam made with ritual purity.",
+    thumbnail: "/prasadams.png",
+    videoUrl: "/reels/reel-3.mp4",
+    category: "Prasadams"
+  },
+  {
+    id: "C6gav_qyOcQ",
+    url: "https://www.instagram.com/reel/C6gav_qyOcQ/?cnvx=YmlwM2xpaWZiMjVm",
+    tag: "All Sizes",
+    title: "Pure Veg Catering Setups",
+    desc: "Homestyle authentic Telugu catering setups for weddings, housewarmings & family functions.",
+    thumbnail: "https://static.vecteezy.com/system/resources/previews/030/658/826/non_2x/indian-food-with-white-background-high-quality-ultra-free-photo.jpg",
+    videoUrl: "/reels/reel-4.mp4",
+    category: "Catering"
+  }
+];
+
 export const SERVICES_DETAILED = [
   {
     id: "sweets",
