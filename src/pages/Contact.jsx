@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Phone, 
+  Mail,
   MapPin, 
   Clock, 
   Instagram, 
@@ -128,6 +129,27 @@ export default function Contact() {
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-cream-50 border border-amber-200">
+                  <div className="min-w-0">
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-stone-500 block uppercase">
+                      Email Enquiries:
+                    </span>
+                    <a 
+                      href={`mailto:${BUSINESS_INFO.email}`}
+                      className="font-bold text-maroon-700 hover:text-gold-600 text-xs sm:text-sm flex items-center gap-1.5 break-all"
+                    >
+                      {BUSINESS_INFO.email}
+                    </a>
+                  </div>
+                  <a
+                    href={`mailto:${BUSINESS_INFO.email}`}
+                    className="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1 shadow-xs self-start sm:self-auto shrink-0"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>Email</span>
                   </a>
                 </div>
               </div>

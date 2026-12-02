@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Phone, 
+  Mail,
   MapPin, 
   Clock, 
   Instagram, 
@@ -178,6 +179,13 @@ export default function Footer() {
                 >
                   <Phone className="w-3.5 h-3.5 text-gold-400" />
                   <span>Call: {SECONDARY_PHONE}</span>
+                </a>
+                <a 
+                  href={`mailto:${BUSINESS_INFO.email}`}
+                  className="flex items-center gap-2 text-white hover:text-gold-300 font-medium break-all pt-0.5"
+                >
+                  <Mail className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+                  <span>{BUSINESS_INFO.email}</span>
                 </a>
               </div>
               <div className="pt-1.5">

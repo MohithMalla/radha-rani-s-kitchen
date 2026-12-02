@@ -168,6 +168,11 @@ export function getCustomerWhatsAppUrl(intentType = "general", customDetail = ""
         `Namaste Radha Rani's Kitchen!\n\nI would like to enquire about homemade sacred prasadams (Temple Pulihora, Chakkera Pongali, Daddojanam) for an upcoming pooja/vratam in Warangal. Please share available quantities and booking details. Thank you!`
       );
 
+    case "pooja_essentials":
+      return getWhatsAppUrl(
+        `Namaste Radha Rani's Kitchen!\n\nI would like to enquire about your Pooja Essentials (Pure Desi Cow Ghee, Agarbatti, Dhoop Sticks, and Sambrani Cups) for daily puja/vratam in Warangal. Please share pack availability and prices. Thank you!`
+      );
+
     case "sweets_snacks":
       return getWhatsAppUrl(
         `Namaste Radha Rani's Kitchen!\n\nI would like to enquire about traditional Telangana sweets and snacks (Sakinalu, Ariselu, Sunnundalu, Chekkalu, Laddus). Please share the pack options and prices. Thank you!`

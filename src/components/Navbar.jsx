@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { 
   Phone, 
+  Mail,
   Clock, 
   MapPin, 
   Menu as MenuIcon, 
@@ -405,6 +406,12 @@ export default function Navbar() {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-gold-600 shrink-0" />
                   <span>Arepally, Near Hanuman Temple, Warangal</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-gold-600 shrink-0" />
+                  <a href={`mailto:${BUSINESS_INFO.email}`} className="text-maroon-700 font-medium break-all hover:underline">
+                    {BUSINESS_INFO.email}
+                  </a>
                 </div>
               </div>
             </div>

@@ -60,11 +60,19 @@ export const CATEGORIES = [
   },
   {
     id: "prasadams",
-    name: "Prasadams & Meals",
+    name: "Sacred Prasadams & Meals",
     shortName: "Prasadams",
     icon: "Heart",
     image: "/prasadams.png",
-    description: "Sacred temple-style offerings prepared with madi (ritual purity): Temple Pulihora, Chakkera Pongali, Daddojanam, and pure veg homestyle thalis."
+    description: "Sacred temple-style offerings prepared with madi (ritual purity): Temple Pulihora, Chakkera Pongali, Daddojanam, Rava Kesari & pure veg homestyle thalis."
+  },
+  {
+    id: "pooja-essentials",
+    name: "Pooja Essentials",
+    shortName: "Pooja Essentials",
+    icon: "Sparkles",
+    image: "/items/pooja-essentials.jpg",
+    description: "Divine samagri and pure fragrant offerings for daily worship and temple rituals: Pure Cow Ghee, Agarbatti, Dhoop Sticks, and Sambrani Cups."
   }
 ];
 
@@ -138,7 +146,7 @@ export const PRODUCTS = [
   },
   {
     id: "sw-05",
-    name: "Mamidi Laddu",
+    name: "Bhel Laddu",
     categoryId: "sweets",
     categoryName: "Traditional Sweets",
     isBestseller: false,
@@ -146,11 +154,11 @@ export const PRODUCTS = [
     pureVeg: true,
     startingPrice: 120,
     priceUnit: "250 g",
-    description: "Unique mango-infused sweet laddu balancing natural fruit sweetness, cardamoms, and melt-in-mouth texture.",
+    description: "Crispy, light and traditional puffed rice laddu (Bhel / Murmura / Maramaralu Laddu) bound with pure golden jaggery syrup and aromatic cardamom.",
     image: "https://www.clubmahindra.com/blog/images/Bhonge-Laddu-resized.jpg",
     packOptions: ["250 g - ₹120", "500 g - ₹200", "1 kg - ₹350"],
     prices: { "250 g": 120, "500 g": 200, "1 kg": 350 },
-    idealFor: "Seasonal Treat, Children & Dessert Platters"
+    idealFor: "Light Evening Snacking, Kids Tiffin & Dessert Platters"
   },
   {
     id: "sw-06",
@@ -234,7 +242,7 @@ export const PRODUCTS = [
   },
   {
     id: "sw-11",
-    name: "Palli Gavvalu",
+    name: "Palli Garija (Peanut Kajjikaya)",
     categoryId: "sweets",
     categoryName: "Traditional Sweets",
     isBestseller: false,
@@ -242,15 +250,15 @@ export const PRODUCTS = [
     pureVeg: true,
     startingPrice: 130,
     priceUnit: "250 g",
-    description: "Shell-shaped crunchy flour crisps with crushed roasted peanuts, coated in sticky jaggery syrup.",
-    image: "https://ahahomefoods.com/wp-content/uploads/2023/02/Gavvalu-Bellam-Andhra-Style.jpg",
+    description: "Crisp golden crescent-shaped pastry pockets packed with a crunchy filling of slow-roasted peanuts, jaggery, and crushed dry fruits.",
+    image: "/items/kobbari-garija.jpg",
     packOptions: ["250 g - ₹130", "500 g - ₹200", "1 kg - ₹370"],
     prices: { "250 g": 130, "500 g": 200, "1 kg": 370 },
-    idealFor: "Festival Snack Boxes, Teatime Crunch"
+    idealFor: "Festival Sweet Boxes, Teatime Crunch & Celebrations"
   },
   {
     id: "sw-12",
-    name: "Nuvvula Gavvalu",
+    name: "Nuvvula Garija (Sesame Kajjikaya)",
     categoryId: "sweets",
     categoryName: "Traditional Sweets",
     isBestseller: false,
@@ -258,15 +266,15 @@ export const PRODUCTS = [
     pureVeg: true,
     startingPrice: 120,
     priceUnit: "250 g",
-    description: "Classic shell-shaped sweets dotted with toasted sesame seeds and glazed in thick aromatic jaggery syrup.",
-    image: "https://honeyharvest.in/cdn/shop/files/gavvalu_hot_2x_45640dfb-2fee-4120-96c1-d623be9ba942.webp?v=1712227085",
+    description: "Traditional flaky fried garijalu stuffed with roasted nutty sesame seeds, cardamom, and rich Telangana organic jaggery.",
+    image: "/items/kobbari-garija.jpg",
     packOptions: ["250 g - ₹120", "500 g - ₹200", "1 kg - ₹370"],
     prices: { "250 g": 120, "500 g": 200, "1 kg": 370 },
     idealFor: "Traditional Telugu Gifting & Sankranti Festivities"
   },
   {
     id: "sw-13",
-    name: "Coconut Gavvalu",
+    name: "Kobbari Garija (Coconut Kajjikaya)",
     categoryId: "sweets",
     categoryName: "Traditional Sweets",
     isBestseller: false,
@@ -274,8 +282,8 @@ export const PRODUCTS = [
     pureVeg: true,
     startingPrice: 110,
     priceUnit: "250 g",
-    description: "Crunchy sweet gavvalu prepared with fresh grated coconut essence and sweet caramelized glaze.",
-    image: "https://amramphalam.com/cdn/shop/files/ChatGPTImageMar25_2026_11_23_59PM.png?v=1774506273&width=1445",
+    description: "Crisp, flaky golden fried crescent pastries filled with fragrant freshly grated coconut, cardamom, and sweet caramelized jaggery.",
+    image: "/items/kobbari-garija.jpg",
     packOptions: ["250 g - ₹110", "500 g - ₹190", "1 kg - ₹350"],
     prices: { "250 g": 110, "500 g": 190, "1 kg": 350 },
     idealFor: "Kids Favorite, Sweet Crunch & Teatime"
@@ -606,7 +614,7 @@ export const PRODUCTS = [
   },
   {
     id: "sn-14",
-    name: "Matka Atukulu (Roasted Poha)",
+    name: "Makka Atukulu (Corn Poha Chivda)",
     categoryId: "snacks",
     categoryName: "Traditional Snacks",
     isBestseller: true,
@@ -614,7 +622,7 @@ export const PRODUCTS = [
     pureVeg: true,
     startingPrice: 100,
     priceUnit: "250 g",
-    description: "Light roasted flattened rice flakes tossed with turmeric, mustard seeds, curry leaves, green chilies, and crunchy peanuts.",
+    description: "Crispy Telangana style roasted makka atukulu (corn flakes chivda) tossed with roasted peanuts, curry leaves, turmeric, green chilies, and aromatic spices.",
     image: "https://i.ytimg.com/vi/54SOVCZ_fn8/maxresdefault.jpg",
     packOptions: ["250 g - ₹100", "500 g - ₹190", "1 kg - ₹350"],
     prices: { "250 g": 100, "500 g": 190, "1 kg": 350 },
@@ -858,12 +866,12 @@ export const PRODUCTS = [
     categoryId: "podis",
     categoryName: "Homemade Podis",
     isBestseller: false,
-    isFeatured: false,
+    isFeatured: true,
     pureVeg: true,
     startingPrice: 120,
     priceUnit: "250 g",
     description: "Dehydrated pungent ginger roasted with dry red chilies, coriander seeds, and cumin. Stimulates appetite and digestion.",
-    image: "https://batterbowl.in/wp-content/uploads/2024/06/idly-karampodi-scaled.jpg",
+    image: "/items/ginger-karam-podi.png",
     packOptions: ["250 g - ₹120", "500 g - ₹240", "1 kg - ₹580"],
     prices: { "250 g": 120, "500 g": 240, "1 kg": 580 },
     idealFor: "Pesarattu, Idli, Cold & Cough Recovery"
@@ -1088,33 +1096,85 @@ export const PRODUCTS = [
     id: "pr-05",
     name: "Telugu Homestyle Thali Meal",
     categoryId: "prasadams",
-    categoryName: "Prasadams & Meals",
+    categoryName: "Sacred Prasadams & Meals",
     isBestseller: true,
     isFeatured: true,
     pureVeg: true,
     startingPrice: 140,
     priceUnit: "thali",
     description: "Wholesome daily meal: Sona Masoori rice, Telangana Pappu with cow ghee, seasonal vepudu, sambar, rasam, curd, and homemade pickle.",
-    image: "https://static.vecteezy.com/system/resources/previews/030/658/826/non_2x/indian-food-with-white-background-high-quality-ultra-free-photo.jpg",
+    image: "/items/telugu-thali.jpg",
     packOptions: ["Standard Thali - ₹140", "Special Ghee Thali - ₹180", "Monthly Lunch Subscription"],
     prices: { "Standard Thali": 140, "Special Ghee Thali": 180 },
     idealFor: "Daily Working Professionals, Elders & Pure Veg Diners"
   },
+
+  // =========================================================================
+  // 7. POOJA ESSENTIALS & DIVINE SAMAGRI (Separate Dedicated Category)
+  // =========================================================================
   {
-    id: "pr-06",
+    id: "pj-01",
     name: "Pure Desi Cow Ghee (Danedar)",
-    categoryId: "prasadams",
-    categoryName: "Prasadams & Meals",
+    categoryId: "pooja-essentials",
+    categoryName: "Pooja Essentials",
     isBestseller: true,
     isFeatured: true,
     pureVeg: true,
     startingPrice: 420,
     priceUnit: "500 ml",
-    description: "Traditional bilona-method golden cow ghee with fragrant granular (danedar) texture. Handcrafted with zero chemicals or mixing.",
+    description: "Traditional bilona-method golden cow ghee with fragrant granular (danedar) texture. Handcrafted with zero chemicals or mixing, ideal for daily deeparadhana and havan.",
     image: "https://veehafoods.com/cdn/shop/files/71Ki2xLYTXL._AC_UF894_1000_QL80_FMwebp.webp?crop=center&height=894&v=1733738720&width=894",
     packOptions: ["500 ml - ₹420", "1 Litre - ₹800", "5 Litre Puja Canister"],
     prices: { "500 ml": 420, "1 Litre": 800 },
-    idealFor: "Daily Child Nutrition, Homa Rituals, Diya Lighting & Cooking"
+    idealFor: "Daily Deeparadhana, Satyanarayana Vratams, Homa Rituals & Diya Lighting"
+  },
+  {
+    id: "pj-02",
+    name: "Agarbatti (Natural Temple Incense)",
+    categoryId: "pooja-essentials",
+    categoryName: "Pooja Essentials",
+    isBestseller: true,
+    isFeatured: true,
+    pureVeg: true,
+    startingPrice: 40,
+    priceUnit: "pack",
+    description: "Slow-burning natural temple incense sticks crafted with pure floral extracts, natural gums, and temple oils for an auspicious devotional ambiance.",
+    image: "/items/agarbatti.jpg",
+    packOptions: ["1 Pack (50 sticks) - ₹40", "Pack of 3 - ₹110", "Mega Box (250 sticks) - ₹250"],
+    prices: { "1 Pack (50 sticks)": 40, "Pack of 3": 110, "Mega Box (250 sticks)": 250 },
+    idealFor: "Daily Morning Pooja, Temple Rituals, Meditation & Evening Sandhya"
+  },
+  {
+    id: "pj-03",
+    name: "Dhoop Sticks (Sandalwood & Herbs)",
+    categoryId: "pooja-essentials",
+    categoryName: "Pooja Essentials",
+    isBestseller: true,
+    isFeatured: true,
+    pureVeg: true,
+    startingPrice: 60,
+    priceUnit: "box",
+    description: "Bamboo-less thick fragrant dhoop sticks and cones infused with pure Mysore sandalwood, herbs, and cow ghee for positive spiritual vibrations.",
+    image: "/items/dhoop-sticks.jpg",
+    packOptions: ["1 Box (20 sticks) - ₹60", "Pack of 3 - ₹160", "Puja Special Pack (5 Boxes) - ₹260"],
+    prices: { "1 Box (20 sticks)": 60, "Pack of 3": 160, "Puja Special Pack (5 Boxes)": 260 },
+    idealFor: "Satyanarayana Vratams, Deeparadhana & Housewarmings"
+  },
+  {
+    id: "pj-04",
+    name: "Sambrani Cups (Pure Havan Dhoop)",
+    categoryId: "pooja-essentials",
+    categoryName: "Pooja Essentials",
+    isBestseller: true,
+    isFeatured: true,
+    pureVeg: true,
+    startingPrice: 80,
+    priceUnit: "box",
+    description: "Ready-to-light charcoal and natural resin havan cups filled with pure loban, guggilam, camphor, and aromatic ayurvedic herbs for divine cleansing.",
+    image: "/items/sambrani-cups.jpg",
+    packOptions: ["1 Box (12 Cups with Burner Plate) - ₹80", "Pack of 3 Boxes - ₹220", "Bulk Puja Pack (6 Boxes) - ₹420"],
+    prices: { "1 Box (12 Cups)": 80, "Pack of 3 Boxes": 220, "Bulk Puja Pack (6 Boxes)": 420 },
+    idealFor: "Gruhapravesam, Friday Laxmi Pooja, Evil Eye Removal & Divine Fragrance"
   }
 ];
 
@@ -1151,6 +1211,7 @@ export const BUSINESS_INFO = {
   phonePrimary: "9989365006",
   phoneSecondary: "9879687856",
   whatsappNumber: "919989365006",
+  email: "hello.radharaniskitchen@gmail.com",
   address: "Arepally, Near Hanuman Temple, Warangal, Telangana, India",
   serviceAreas: "Warangal, Hanamkonda, Kazipet & surrounding areas",
   businessTimings: "Open Daily, 6:00 AM – 9:00 PM",
@@ -1213,8 +1274,8 @@ export const SERVICES_DETAILED = [
       "Pure Ghee Sunnundalu (Minapa Sunnunda)",
       "Traditional Bellam Ariselu & Sugar Ariselu",
       "Authentic Bakshalu (Bobbatlu / Polelu) @ ₹12/pc",
-      "Rich Dry Fruit Laddus, Boondi & Besan Laddus",
-      "Gavvalu Varieties (Bellam, Nuvvulu, Palli, Coconut)",
+      "Rich Dry Fruit Laddus, Bhel & Boondi Laddus",
+      "Authentic Garijalu (Coconut, Sesame, Peanut) & Gavvalu",
       "Traditional Kaja & Juicy Malai Kaja"
     ],
     idealFor: "Weddings, Festivals, Housewarmings, Family Functions & Gifting"
@@ -1231,7 +1292,7 @@ export const SERVICES_DETAILED = [
       "Special Spicy Karam Gavvalu & Chekkodi",
       "Special Telangana Mixture, Boondi & Karapusa",
       "Healthy Beetroot Chekkalu & Palak Chekkalu",
-      "Roasted Matka Atukulu & Jowar Madugulu"
+      "Roasted Makka Atukulu & Jowar Madugulu"
     ],
     idealFor: "Sankranti Festivities, Teatime Snacks & Hostel Treat Parcels"
   },
@@ -1295,8 +1356,24 @@ export const SERVICES_DETAILED = [
       "Thick Temple Daddojanam with tempered spices",
       "Rava Kesari Prasadams with saffron & pure cow ghee",
       "Homestyle pure vegetarian Telugu thalis & meals",
-      "Pure Bilona Desi Cow Ghee (Danedar)"
+      "Authentic naivedyam catering for Vratams & Gruhapravesam"
     ],
     idealFor: "Satyanarayana Swamy Vratams, Gruhapravesam & Daily Homestyle Food"
+  },
+  {
+    id: "pooja-essentials",
+    title: "Pooja Essentials & Divine Samagri",
+    subtitle: "Pure Cow Ghee, Agarbatti, Dhoop & Sambrani",
+    tagline: "Sacred, aromatic essentials for daily worship and temple rituals.",
+    image: "/items/pooja-essentials.jpg",
+    features: [
+      "Pure Bilona Desi Cow Ghee (Danedar)",
+      "Natural Temple Fragrance Agarbatti (Incense Sticks)",
+      "Bamboo-less Sandalwood & Herbal Dhoop Sticks",
+      "Ready-to-light Loban & Resin Sambrani Cups",
+      "Auspicious items for Vratams & Gruhapravesam",
+      "Fast home delivery across Warangal & Hanamkonda"
+    ],
+    idealFor: "Daily Deeparadhana, Friday Pooja, Vratams, Festivals & Housewarmings"
   }
 ];

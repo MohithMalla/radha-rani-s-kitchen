@@ -527,7 +527,7 @@ export default function Home() {
           <div className="bg-white rounded-2xl overflow-hidden border border-amber-200/80 hover:border-amber-400/80 shadow-traditional hover:shadow-traditional-hover flex flex-col group hover:-translate-y-1.5 transition-[transform,box-shadow,border-color] duration-350 ease-out transform-gpu">
             <div className="relative aspect-[16/10] overflow-hidden bg-cream-200">
               <img 
-                src="/prasadams.png" 
+                src="/prasadams-pooja-essentials.png" 
                 alt="Prasadams and Pooja Essentials" 
                 className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out transform-gpu will-change-transform"
                 loading="lazy"
@@ -542,16 +542,26 @@ export default function Home() {
                   Prasadams &amp; Pooja Essentials
                 </h3>
                 <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                  Prepared with utmost purity for Satyanarayana Vratams, housewarmings, and temple offerings — along with pure cow ghee and pooja samagri.
+                  Prepared with utmost purity for Satyanarayana Vratams, housewarmings, and temple offerings — with separate sections for sacred naivedyams and pure pooja samagri.
                 </p>
               </div>
-              <Link 
-                to="/menu?category=prasadams" 
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-maroon-700 hover:text-gold-600 transition-colors group/link pt-1"
-              >
-                <span>View Prasadams</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1.5 transition-transform duration-250 ease-out" />
-              </Link>
+              <div className="flex items-center gap-2.5 pt-1 flex-wrap">
+                <Link 
+                  to="/menu?category=prasadams" 
+                  className="inline-flex items-center gap-1 text-xs font-bold text-maroon-700 hover:text-gold-600 transition-colors group/link"
+                >
+                  <span>Prasadams</span>
+                  <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
+                </Link>
+                <span className="text-amber-300">•</span>
+                <Link 
+                  to="/menu?category=pooja-essentials" 
+                  className="inline-flex items-center gap-1 text-xs font-bold text-maroon-700 hover:text-gold-600 transition-colors group/link"
+                >
+                  <span>Pooja Essentials</span>
+                  <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
           </div>
 
